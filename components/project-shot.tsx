@@ -15,7 +15,7 @@ export function ProjectShot({
     <a
       href={href}
       aria-label={`Visit ${name}`}
-      className="block overflow-hidden rounded-xl border border-line transition-colors hover:border-glass"
+      className="shot block overflow-hidden rounded-xl border border-line transition-colors hover:border-glass"
     >
       <Image
         src={src}

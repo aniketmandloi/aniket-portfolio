@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { projects, smallProjects, type Project } from "@/lib/content";
 import { ProjectShot } from "./project-shot";
 
@@ -19,7 +20,7 @@ export function Work() {
 
   return (
     <section id="work" className="shell py-16 md:py-24">
-      <h2 className="condensed text-section">Work</h2>
+      <h2 className="condensed settle text-section">Work</h2>
 
       <div className="mt-10 space-y-20 md:mt-14 md:space-y-28">
         {featured.map((project) => (
@@ -51,7 +52,7 @@ export function Work() {
         ))}
       </div>
 
-      <h3 className="condensed mt-24 text-4xl md:mt-32">Smaller builds</h3>
+      <h3 className="condensed settle mt-24 text-4xl md:mt-32">Smaller builds</h3>
       <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {smallProjects.map((project) => (
           <article key={project.name}>
@@ -85,10 +86,12 @@ function Shot({ project, sizes }: { project: Project; sizes: string }) {
   return (
     <ol
       aria-label={`${project.name} steps, in order`}
-      className="condensed flex aspect-[16/10] flex-wrap content-center gap-x-[0.45em] rounded-xl bg-surface p-6 text-[clamp(2.25rem,9.5vw,3.5rem)] leading-[1.08] md:p-10 md:text-[clamp(2.25rem,4.6vw,4.25rem)]"
+      className="steps condensed flex aspect-[16/10] flex-wrap content-center gap-x-[0.45em] rounded-xl bg-surface p-6 text-[clamp(2.25rem,9.5vw,3.5rem)] leading-[1.08] md:p-10 md:text-[clamp(2.25rem,4.6vw,4.25rem)]"
     >
-      {astackSteps.map((step) => (
-        <li key={step}>{step}</li>
+      {astackSteps.map((step, i) => (
+        <li key={step} style={{ "--i": i } as CSSProperties}>
+          {step}
+        </li>
       ))}
     </ol>
   );

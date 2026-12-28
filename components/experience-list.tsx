@@ -3,13 +3,13 @@ import { experience } from "@/lib/content";
 export function ExperienceList() {
   return (
     <section id="experience" className="shell py-16 md:py-24">
-      <h2 className="condensed text-section">Experience</h2>
+      <h2 className="condensed settle text-section">Experience</h2>
 
       <div className="mt-10 md:mt-14">
         {experience.map((job) => (
           <article
             key={job.company + job.period}
-            className="grid gap-5 border-t border-line py-10 md:grid-cols-12 md:gap-6"
+            className="grid gap-5 ruled py-10 md:grid-cols-12 md:gap-6"
           >
             <div className="md:col-span-4">
               <h3 className="text-xl font-semibold">{job.company}</h3>

@@ -5,7 +5,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="shell pb-14 pt-16 md:pt-24">
-      <h2 className="condensed text-section">Contact</h2>
+      <h2 className="condensed settle text-section">Contact</h2>
       <p className="mt-6 max-w-[48ch] text-xl leading-snug text-muted">
         Hiring, or have something that needs building? Email is the quickest way
         to reach me.

@@ -5,21 +5,20 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="shell grid gap-10 pb-20 pt-6 md:grid-cols-12 md:items-end md:gap-6 md:pb-28 md:pt-8"
+      className="shell grid gap-10 overflow-x-clip pb-20 pt-6 md:grid-cols-12 md:items-end md:gap-6 md:pb-28 md:pt-8"
     >
       <div className="md:col-span-7">
         <h1 className="condensed -ml-[0.04em] text-name md:text-name-wide">
-          Aniket
-          <br />
-          Mandloi
+          <span className="name-line block">Aniket</span>{" "}
+          <span className="name-line block [--delay:120ms]">Mandloi</span>
         </h1>
-        <p className="mt-8 max-w-[34ch] text-xl leading-snug md:mt-10 md:text-[1.7rem]">
+        <p className="hero-text mt-8 max-w-[34ch] [--delay:450ms] text-xl leading-snug md:mt-10 md:text-[1.7rem]">
           {profile.headline}
         </p>
-        <p className="mt-5 text-lg text-muted">
+        <p className="hero-text mt-5 text-lg text-muted [--delay:540ms]">
           {profile.role} in {profile.location}. {profile.availability}
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 text-lg">
+        <div className="hero-text mt-8 flex flex-wrap items-center [--delay:630ms] gap-x-7 gap-y-4 text-lg">
           <a
             href={`mailto:${profile.contacts.email}`}
             className="rounded-full bg-glass px-6 py-3 font-medium text-ground transition-opacity hover:opacity-85"
@@ -42,7 +41,7 @@ export function Hero() {
         height={1039}
         priority
         sizes="(max-width: 768px) 100vw, 42vw"
-        className="order-first h-auto w-full md:order-none md:col-span-5"
+        className="portrait order-first h-auto w-full md:order-none md:col-span-5"
       />
     </section>
   );
