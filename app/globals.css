@@ -64,4 +64,135 @@
   .text-link {
     @apply underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:text-glass hover:decoration-glass;
   }
+
+  .ruled {
+    @apply relative;
+  }
+
+  .ruled::before {
+    content: "";
+    @apply absolute inset-x-0 top-0 h-px origin-left bg-line;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  .name-line {
+    animation: name-settle 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .hero-text {
+    animation: hero-text 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .portrait {
+    animation: portrait-open 1200ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+  }
+
+  .shot img {
+    transition: scale 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .shot:hover img {
+    scale: 1.03;
+  }
+
+  /* Browsers without scroll timelines show the finished state. */
+  @supports (animation-timeline: view()) {
+    .settle {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+
+    .shot {
+      animation: shot-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+
+    .ruled::before {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+
+    .steps {
+      view-timeline: --steps;
+    }
+
+    .steps li {
+      animation: step-on linear both;
+      animation-timeline: --steps;
+      animation-range: cover calc(18% + var(--i) * 3.5%) cover
+        calc(24% + var(--i) * 3.5%);
+    }
+  }
+}
+
+@keyframes name-settle {
+  from {
+    font-stretch: 100%;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(35%);
+  }
+  to {
+    font-stretch: 75%;
+    clip-path: inset(-10%);
+    transform: none;
+  }
+}
+
+@keyframes hero-text {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes portrait-open {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes settle {
+  from {
+    font-stretch: 100%;
+    opacity: 0.2;
+  }
+  to {
+    font-stretch: 75%;
+    opacity: 1;
+  }
+}
+
+/* Ends outside the box so the keyboard focus ring is never clipped. */
+@keyframes shot-open {
+  from {
+    clip-path: inset(14% 9% round 28px);
+  }
+  to {
+    clip-path: inset(-10px round 20px);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes step-on {
+  from {
+    opacity: 0.18;
+  }
 }

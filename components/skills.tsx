@@ -8,7 +8,7 @@ export function Skills() {
       className="shell grid gap-12 py-16 md:grid-cols-12 md:gap-6 md:py-24"
     >
       <div className="md:col-span-4">
-        <h2 className="condensed text-section">Skills</h2>
+        <h2 className="condensed settle text-section">Skills</h2>
         <Image
           src="/workspace.jpg"
           alt="Aniket's desk at night, with code open on a monitor and a laptop"
@@ -24,7 +24,7 @@ export function Skills() {
           {skillGroups.map((group) => (
             <div
               key={group.label}
-              className="grid gap-1 border-t border-line py-5 sm:grid-cols-[13rem_1fr] sm:gap-6"
+              className="grid gap-1 ruled py-5 sm:grid-cols-[13rem_1fr] sm:gap-6"
             >
               <dt className="text-muted">{group.label}</dt>
               <dd className="text-lg leading-relaxed">
@@ -32,7 +32,7 @@ export function Skills() {
               </dd>
             </div>
           ))}
-          <div className="grid gap-1 border-t border-line py-5 sm:grid-cols-[13rem_1fr] sm:gap-6">
+          <div className="grid gap-1 ruled py-5 sm:grid-cols-[13rem_1fr] sm:gap-6">
             <dt className="text-muted">Education</dt>
             <dd className="text-lg leading-relaxed">
               {education.degree}, {education.period}
