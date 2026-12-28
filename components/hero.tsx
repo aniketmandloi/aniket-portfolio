@@ -40,6 +40,7 @@ export function Hero() {
         width={891}
         height={1039}
         priority
+        quality={90}
         sizes="(max-width: 768px) 100vw, 42vw"
         className="portrait order-first h-auto w-full md:order-none md:col-span-5"
       />
