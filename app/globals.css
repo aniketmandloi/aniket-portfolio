@@ -4,149 +4,64 @@
 
 @layer base {
   :root {
-    /* Light — warm paper on cool ink */
-    --paper: 247 243 236;        /* #F7F3EC */
-    --paper-2: 239 233 221;      /* #EFE9DD — slightly deeper surface */
-    --ink: 23 22 21;             /* #171615 */
-    --muted: 99 92 82;           /* muted ink */
-    --ember: 194 65 12;          /* #C2410C */
-    --rule: 23 22 21;            /* used with /12 opacity via tailwind */
+    color-scheme: light;
+    --ground: 245 246 246;
+    --surface: 232 235 234;
+    --ink: 20 22 22;
+    --muted: 88 95 93;
+    --line: 211 216 214;
+    --glass: 24 101 91;
   }
 
   .dark {
-    /* Dark — ink ground with warm paper type. Not a B&W invert. */
-    --paper: 11 11 12;           /* #0B0B0C */
-    --paper-2: 20 19 21;         /* #141315 */
-    --ink: 237 231 218;          /* #EDE7DA */
-    --muted: 150 143 131;
-    --ember: 245 158 11;         /* #F59E0B */
-    --rule: 237 231 218;
-  }
-
-  html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    font-feature-settings: "kern", "liga", "calt", "ss01";
-  }
-
-  body {
-    background: rgb(var(--paper));
-    color: rgb(var(--ink));
-    font-family: var(--font-sans), system-ui, sans-serif;
-    transition: background-color 600ms ease, color 600ms ease;
-  }
-
-  ::selection {
-    background: rgb(var(--ember));
-    color: rgb(var(--paper));
-  }
-
-  /* Focus rings — keep them editorial */
-  :focus-visible {
-    outline: 2px solid rgb(var(--ember));
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  /* Grain texture — fixed overlay, very subtle */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: -50%;
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0.055;
-    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-    background-size: 260px 260px;
-    mix-blend-mode: multiply;
-    animation: grain-shift 8s steps(6) infinite;
-  }
-
-  .dark body::before {
-    mix-blend-mode: screen;
-    opacity: 0.04;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    body::before {
-      animation: none;
-    }
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
-
-  /* Text balance for headings */
-  h1, h2, h3 {
-    text-wrap: balance;
-  }
-  p {
-    text-wrap: pretty;
+    color-scheme: dark;
+    /* Sampled from the portrait's backdrop so the photo sits in the page without an edge. */
+    --ground: 13 13 13;
+    --surface: 27 29 28;
+    --ink: 238 240 239;
+    --muted: 158 165 163;
+    --line: 45 48 47;
+    --glass: 143 208 194;
   }
 
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  ::selection {
+    background: rgb(var(--glass));
+    color: rgb(var(--ground));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--glass));
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-@layer utilities {
-  .rule-t {
-    border-top: 1px solid rgb(var(--rule) / 0.16);
-  }
-  .rule-b {
-    border-bottom: 1px solid rgb(var(--rule) / 0.16);
-  }
-  .rule-l {
-    border-left: 1px solid rgb(var(--rule) / 0.16);
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1320px] px-5 md:px-10;
   }
 
-  .text-muted {
-    color: rgb(var(--muted));
+  .condensed {
+    font-stretch: 75%;
+    @apply font-semibold tracking-[-0.02em];
   }
 
-  /* Editorial drop-cap candidate */
-  .drop-cap::first-letter {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 4.25em;
-    float: left;
-    line-height: 0.85;
-    padding: 0.35rem 0.75rem 0 0;
-    color: rgb(var(--ember));
-  }
-
-  /* Animated underline sweep for links */
-  .link-sweep {
-    position: relative;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.35rem;
-  }
-  .link-sweep::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -2px;
-    height: 1px;
-    background: currentColor;
-    transform-origin: right;
-    transform: scaleX(0);
-    transition: transform 520ms cubic-bezier(0.77, 0, 0.175, 1);
-  }
-  .link-sweep:hover::after,
-  .link-sweep:focus-visible::after {
-    transform-origin: left;
-    transform: scaleX(1);
-  }
-
-  /* OpenType niceties for Fraunces */
-  .font-display {
-    font-feature-settings: "ss01", "ss02", "ss03", "kern";
-    font-variation-settings: "opsz" 144, "SOFT" 50;
+  .text-link {
+    @apply underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:text-glass hover:decoration-glass;
   }
 }

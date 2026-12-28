@@ -1,37 +1,23 @@
 import type { Metadata } from "next";
-import { Fraunces, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
-
-const display = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-  axes: ["opsz", "SOFT"],
-});
 
 const sans = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
+  axes: ["wdth"],
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
+const title = "Aniket Mandloi, Software Engineer";
+const description =
+  "Aniket Mandloi builds web and mobile products end to end with TypeScript, React Native, Next.js and Postgres. See the projects and experience.";
 
 export const metadata: Metadata = {
-  title: "Aniket Mandloi — Software Engineer",
-  description:
-    "Portfolio of Aniket Mandloi. Software engineer building cross-domain products — crypto infrastructure, healthtech, humanitarian tooling, and AI verification.",
-  openGraph: {
-    title: "Aniket Mandloi — Software Engineer",
-    description:
-      "Cross-domain software engineer. Building at the intersection of scale, reliability, and real users.",
-    type: "website",
-  },
+  title,
+  description,
+  openGraph: { title, description, type: "website" },
   authors: [{ name: "Aniket Mandloi" }],
 };
 
@@ -41,12 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${display.variable} ${sans.variable} ${mono.variable}`}
-    >
-      <body>
+    <html lang="en" suppressHydrationWarning className={sans.variable}>
+      <body className="bg-ground font-sans text-ink">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
