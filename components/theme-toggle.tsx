@@ -1,44 +1,20 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-
-  const isDark = mounted && resolvedTheme === "dark";
-  const next = isDark ? "light" : "dark";
 
   return (
     <button
       type="button"
-      aria-label={`Switch to ${next} theme`}
-      onClick={() => setTheme(next)}
-      className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 transition-colors hover:border-ink/40"
+      aria-label="Switch between light and dark theme"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className="-mr-2.5 inline-flex h-11 w-11 items-center justify-center text-muted transition-colors hover:text-ink"
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={mounted ? (isDark ? "moon" : "sun") : "placeholder"}
-          initial={{ opacity: 0, rotate: -45, scale: 0.8 }}
-          animate={{ opacity: 1, rotate: 0, scale: 1 }}
-          exit={{ opacity: 0, rotate: 45, scale: 0.8 }}
-          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-0 flex items-center justify-center"
-        >
-          {mounted ? (
-            isDark ? (
-              <Moon className="h-[15px] w-[15px]" strokeWidth={1.25} />
-            ) : (
-              <Sun className="h-[15px] w-[15px]" strokeWidth={1.25} />
-            )
-          ) : null}
-        </motion.span>
-      </AnimatePresence>
+      <Sun className="hidden h-5 w-5 dark:block" strokeWidth={1.75} />
+      <Moon className="h-5 w-5 dark:hidden" strokeWidth={1.75} />
     </button>
   );
 }
